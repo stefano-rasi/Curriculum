@@ -8,10 +8,20 @@ helpers do
     def asciidoc(text)
         Asciidoctor.convert(text, doctype: :inline)
     end
+
+    def curriculum(language, file)
+        @curriculum = YAML.load_file(file)
+        @labels = YAML.load_file('labels.yml')[language]
+        @language = language
+
+        slim :curriculum
+    end
 end
 
 get '/' do
-    @curriculum = YAML.load_file('curriculum.yml')
+    curriculum('it', 'curriculum.yml')
+end
 
-    slim :curriculum
+get '/en' do
+    curriculum('en', 'curriculum.en.yml')
 end

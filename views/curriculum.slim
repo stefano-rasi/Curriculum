@@ -1,4 +1,4 @@
-html lang="it"
+html lang=@language
   head
     title Curriculum
 
@@ -45,7 +45,7 @@ html lang="it"
 
           - if @curriculum['experience']
             section
-              h2.section-title Esperienza
+              h2.section-title = @labels['experience']
               - @curriculum['experience'].each do |experience|
                 article.entry
                   .entry-header
@@ -66,7 +66,7 @@ html lang="it"
 
           - if @curriculum['education']
             section
-              h2.section-title Formazione
+              h2.section-title = @labels['education']
               - @curriculum['education'].each do |education|
                 article.entry.compact
                   .entry-header
@@ -83,7 +83,7 @@ html lang="it"
 
           - if @curriculum['languages']
             section
-              h2.section-title Lingue
+              h2.section-title = @labels['languages']
               dl.languages
                 - @curriculum['languages'].each do |language|
                   div
@@ -92,7 +92,7 @@ html lang="it"
 
           - if @curriculum['interests']
             section
-              h2.section-title Interessi
+              h2.section-title = @labels['interests']
               ul.interests
                 - @curriculum['interests'].each do |interest|
                   li == asciidoc(interest)
@@ -100,7 +100,7 @@ html lang="it"
         aside
           - if @curriculum['skills']
             section
-              h2.section-title Competenze
+              h2.section-title = @labels['skills']
               - @curriculum['skills'].each do |skill|
                 .skill
                   h3.area = skill['area']
@@ -116,4 +116,4 @@ html lang="it"
                         li = item
 
       footer
-        p.consent Autorizzo il trattamento dei dati personali contenuti nel curriculum vitae ai sensi del D.Lgs. 196/2003 e del Regolamento UE 2016/679 (GDPR).
+        p.consent = @labels['consent']
